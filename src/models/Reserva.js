@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-AutoIncrement = require('mongoose-sequence')(mongoose);
+const AutoIncrement = require('mongoose-sequence')(mongoose);
 
 // Esquema para las reservas de salas
 const reservaSchema = new mongoose.Schema({
