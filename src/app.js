@@ -12,9 +12,14 @@ const app = express();
 app.use(express.json());
 
 // Conexión a la base de datos MongoDB
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('Conectado a MongoDB'))
-  .catch(err => console.error('Error al conectar MongoDB', err));
+
+try{
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log('Conectado a MongoDB');
+}
+catch(err){
+  console.error('Error al conectar MongoDB', err);
+}
 
 // Rutas para autenticación y reservas/turnos
 app.use('/api/auth', require('./routes/auth'));

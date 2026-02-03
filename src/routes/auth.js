@@ -10,11 +10,11 @@ router.post('/register', controller.register);
 router.post('/login', controller.login);
 
 //Ruta para obtener info del usuario
-router.get('/user/info', auth, controller.getInfo);
+router.get('/user/info', auth.validateToken, controller.getInfo);
 
 //Ruta para actualizar usuario
 router.put('/user/update', auth, controller.updateUser);
 
 //Ruta para eliminar usuario
-router.delete('/user/delete', auth, controller.deleteUser);
+router.delete('/user/delete', auth.validateToken, controller.deleteUser);
 module.exports = router;
