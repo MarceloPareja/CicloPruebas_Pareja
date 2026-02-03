@@ -88,13 +88,18 @@ async function validarReservaDuplicada(datos_reserva)
     }
 }
 
-async function validarReserva(datos_reserva)
+function validarReservaCompleta(datos_reserva)
 {
     const {fecha, hora_inicio, hora_fin, sala} = datos_reserva;
     if(!fecha || !hora_inicio || !hora_fin || !sala)
     {
         throw new Error('Faltan datos para la reserva.', {status: 400});
     }
+}
+
+async function validarReserva(datos_reserva)
+{
+    const {fecha, hora_inicio, hora_fin, sala} = datos_reserva;
     console.log(fecha, hora_inicio, hora_fin, sala);
     if(!validarFecha(fecha))
     {
@@ -121,6 +126,12 @@ async function validarReserva(datos_reserva)
     return true;
 }
 
+async function validarNuevaReserva(datos_reserva) {
+    validarReservaCompleta(datos_reserva);
+    await validarReserva(datos_reserva);
+}
+
 module.exports = {
     validarReserva,
+    validarNuevaReserva
 };
