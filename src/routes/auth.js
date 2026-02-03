@@ -1,11 +1,20 @@
 const express = require('express');
 const router = express.Router();
-const { register, login } = require('../controllers/authController');
+const controller = require('../controllers/authController');
+const auth = require('../middlewares/auth');
 
 // Ruta para registro
-router.post('/register', register);
+router.post('/register', controller.register);
 
 // Ruta para login
-router.post('/login', login);
+router.post('/login', controller.login);
 
+//Ruta para obtener info del usuario
+router.get('/user/info', auth, controller.getInfo);
+
+//Ruta para actualizar usuario
+router.put('/user/update', auth, controller.updateUser);
+
+//Ruta para eliminar usuario
+router.delete('/user/delete', auth, controller.deleteUser);
 module.exports = router;

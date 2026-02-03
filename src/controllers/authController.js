@@ -43,3 +43,43 @@ exports.login = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+exports.getInfo = async (req, res) => {
+  try{
+    const user = await User.findById(req.user.id).select("-password");
+    if(!user) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json(user).status(200);
+
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+exports.updateUser = async (req, res) => {
+  try {
+    const { new_email, new_password, new_password_check } = req.body;
+    if (new_password !== new_password_check) {
+      return res.status(400).json({ error: 'Las contraseñas no coinciden' });
+    }
+    const new_password_encrypted = await bcrypt.hash(new_password, 10);
+    const updateData = {
+      email: new_email,
+      password: new_password_encrypted,
+    };
+    const user = await User.findByIdAndUpdate(req.user.id, updateData, { new: true });
+    if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json({msg : 'Usuario actualizado' }).status(200);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+exports.deleteUser = async (req, res) => {
+  try {
+    const user = await User.deleteOne({ _id: req.user.id });
+    if (user.deletedCount === 0) return res.status(404).json({ error: 'Usuario no encontrado' });
+    res.json({ msg: 'Usuario eliminado' }).status(200);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
