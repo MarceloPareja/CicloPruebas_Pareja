@@ -2,5 +2,5 @@ projectKey=practica-pruebas
 serverUrl=http://localhost:9000
 serverVersion=26.1.0.118079
 dashboardUrl=http://localhost:9000/dashboard?id=practica-pruebas
-ceTaskId=5aca6e78-5710-4d6b-82a6-e7fb6a9cead3
-ceTaskUrl=http://localhost:9000/api/ce/task?id=5aca6e78-5710-4d6b-82a6-e7fb6a9cead3
+ceTaskId=f335f9ce-12e3-42b4-83e4-a81b9e1520a3
+ceTaskUrl=http://localhost:9000/api/ce/task?id=f335f9ce-12e3-42b4-83e4-a81b9e1520a3

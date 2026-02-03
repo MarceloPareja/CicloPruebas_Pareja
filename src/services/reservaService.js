@@ -28,14 +28,11 @@ function validarDia(fecha_reserva){
     const a = Number.parseInt(fecha_reserva.substring(6,));
     const fecha = new Date(a, m-1, d);
     const dia = fecha.getDay();
-    if(dia==0){
-        return false;
-    }
-    return true;
+    return (dia !=0); //No permite reservas los domingos
 }
 
 function validarSala(sala){
-    const salaRegex = /^[A-Z]{1}[0-9]{1}$/;
+    const salaRegex = /^[A-Z][1-9]$/;
     return salaRegex.test(sala);
 }
 
@@ -68,9 +65,8 @@ function validarReservaDuplicada(datos_reserva)
         return true;
     }
     else{
-        for(let i=0; i<reservasSimilares.length;i++)
+        for(let reserva of reservasSimilares)
         {
-            const reserva = reservasSimilares[i];
             if(!verificarHorariosSeparados(hora_inicio, hora_fin, reserva.hora_inicio, reserva.hora_fin))
             {
                 return false;
