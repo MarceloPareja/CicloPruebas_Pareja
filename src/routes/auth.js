@@ -13,7 +13,7 @@ router.post('/login', controller.login);
 router.get('/user/info', auth.validateToken, controller.getInfo);
 
 //Ruta para actualizar usuario
-router.put('/user/update', auth, controller.updateUser);
+router.put('/user/update', auth.validateToken, controller.updateUser);
 
 //Ruta para eliminar usuario
 router.delete('/user/delete', auth.validateToken, controller.deleteUser);

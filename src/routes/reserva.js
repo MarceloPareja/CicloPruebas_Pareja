@@ -10,7 +10,7 @@ router.post('/', auth.validateToken, crearReserva);
 router.put('/:id/update', auth.validateToken, require('../controllers/reservaController').actualizarReserva);
 
 // Ruta para ver datos de una reserva
-router.get('/:id', auth, require('../controllers/reservaController').verDatosReserva);
+router.get('/:id', auth.validateToken, require('../controllers/reservaController').verDatosReserva);
 
 // Ruta para eliminar una reserva
 router.delete('/:id/delete', auth.validateToken, require('../controllers/reservaController').eliminarReserva);
